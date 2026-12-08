@@ -52,14 +52,13 @@ Cho $T = \text{"AAAB"}$ ($n = 4$) và $P = \text{"AB"}$ ($m = 2$). Các vị tr�
 ### 2.5. Phân tích độ phức tạp và trường hợp xấu nhất
 Gọi $C(n, m)$ là tổng số phép so sánh ký tự:
 $$C(n, m) = \sum_{i=0}^{n-m} c_i \quad \text{với } 1 \le c_i \le m$$
-* **Trường hợp tốt nhất**-$\Omega(n)$: Khi ký tự đầu $P[0]$ không xuất hiện trong $T$, mỗi vị trí $i$ chỉ tốn $c_i = 1$ phép so sánh:
+* **Trường hợp tốt nhất** ($\Omega(n)$) : Khi ký tự đầu $P[0]$ không xuất hiện trong $T$, mỗi vị trí $i$ chỉ tốn $c_i = 1$ phép so sánh:
   $$C_{\text{best}} = \sum_{i=0}^{n-m} 1 = n - m + 1 = \Omega(n)$$
-* **Trường hợp xấu nhất**-$O(nm)$ — Phân tích trọng tâm: Xảy ra khi $T = \text{"A"}^n$ và $P = \text{"A"}^{m-1}\text{"B"}$. Tại mọi vị trí $i \in [0, n - m]$, thuật toán khớp liên tiếp $m - 1$ ký tự đầu rồi mới sai ở ký tự cuối cùng ($c_i = m$):
+* **Trường hợp xấu nhất — Phân tích trọng tâm** ($O(nm)$) : Xảy ra khi $T = \text{"A"}^n$ và $P = \text{"A"}^{m-1}\text{"B"}$. Tại mọi vị trí $i \in [0, n - m]$, thuật toán khớp liên tiếp $m - 1$ ký tự đầu rồi mới sai ở ký tự cuối cùng ($c_i = m$):
   $$C_{\text{worst}} = \sum_{i=0}^{n-m} m = m(n - m + 1) = \Theta(nm) = O(nm)$$
   Khi $m \approx n/2$, số phép so sánh đạt cực đại $\approx n^2 / 4$.
-* **Trường hợp trung bình**-$\Theta(n)$: Với bảng chữ cái kích thước $\vert{}\Sigma\vert{}$ phân bố đều ngẫu nhiên, xác suất khớp $k$ ký tự đầu là $\vert{}\Sigma\vert{}^{-k}$. Số phép so sánh kỳ vọng tại mỗi vị trí là $\sum_{k=0}^{m-1} \vert{}\Sigma\vert{}^{-k} < \frac{\vert{}\Sigma\vert{}}{\vert{}\Sigma\vert{} - 1} \le 2$, cho thời gian trung bình $\Theta(n)$.
-* **Độ phức tạp bộ nhớ phụ:**-$\Theta(1)$ (chỉ dùng các biến chỉ số $i, j$, không tính mảng kết quả).
-
+* **Trường hợp trung bình** ($\Theta(n)$) : Với bảng chữ cái kích thước $|\Sigma|$ phân bố đều ngẫu nhiên, xác suất khớp $k$ ký tự đầu là $|\Sigma|^{-k}$. Số phép so sánh kỳ vọng tại mỗi vị trí là $\sum_{k=0}^{m-1} |\Sigma|^{-k} < \frac{|\Sigma|}{|\Sigma| - 1} \le 2$, cho thời gian trung bình $\Theta(n)$.
+* **Độ phức tạp bộ nhớ phụ:** $\Theta(1)$ (chỉ dùng các biến chỉ số $i, j$, không tính mảng kết quả).
 ---
 
 ## 3. Giải thuật Knuth–Morris–Pratt (KMP)
