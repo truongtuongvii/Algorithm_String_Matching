@@ -80,4 +80,6 @@ python scripts/plot_charts.py
 Nhóm đã cài đặt và nộp **Accepted** các bài toán chuẩn theo yêu cầu đề tài:
 * **LeetCode 28** — *Find the Index of the First Occurrence in a String* (Naive / BMH / Rabin–Karp)
 * **LeetCode 214** — *Shortest Palindrome* (KMP — mảng tiền tố `LPS`)
+* **LetCode 187** — *Repeated DNA Sequences* (Rabin-Karp)
 * **LeetCode 1044** — *Longest Duplicate Substring* (Rabin–Karp Double Hashing + Tìm kiếm nhị phân)
+
