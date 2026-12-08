@@ -64,9 +64,9 @@ Cho $T = \text{"TRUSTHARDTOOTHBRUSHES"}$ ($n = 21$) và $P = \text{"TOOTH"}$ ($m
 
 ### 1.5. Phân tích độ phức tạp
 Gọi $|\Sigma|$ là kích thước bảng chữ cái (trong cài đặt ASCII là $256$):
-* **Tiền xử lý:** Khởi tạo mảng `shift` tốn $\Theta(|\Sigma|)$ và duyệt $P[0..m-2]$ tốn $\Theta(m)$. Tổng tiền xử lý: $\Theta(m + |\Sigma|)$.
-* **Trường hợp tốt nhất ($\Omega(n / m)$ — Dưới tuyến tính):** Xảy ra khi các ký tự ở vị trí $T[i + m - 1]$ không nằm trong $P$. Mỗi lần so sánh tốn đúng $1$ phép so sánh và nhảy ngay $m$ bước:
+* **Tiền xử lý:** $\Theta(m + |\Sigma|)$ — Khởi tạo mảng `shift` tốn $\Theta(|\Sigma|)$ và duyệt $P[0..m-2]$ tốn $\Theta(m)$.
+* **Trường hợp tốt nhất (Dưới tuyến tính):** $\Omega(n / m)$ — Xảy ra khi các ký tự ở vị trí $T[i + m - 1]$ không nằm trong $P$. Mỗi lần so sánh tốn đúng $1$ phép so sánh và nhảy ngay $m$ bước:
   $$C_{\text{best}} = \left\lfloor \frac{n}{m} \right\rfloor = \Omega\left(\frac{n}{m}\right)$$
-* **Trường hợp xấu nhất ($O(nm)$):** Xảy ra khi $T = \text{"A"}^n$ và $P = \text{"B"}\text{"A"}^{m-1}$. Tại mỗi vị trí $i$, thuật toán khớp $m - 1$ ký tự từ phải sang trái rồi sai ở $P[0]$, nhưng `shift['A'] = 1` nên chỉ dịch được $1$ bước. Tổng số phép so sánh là $m(n - m + 1) = \Theta(nm)$.
-* **Trường hợp trung bình ($\Theta(n)$ hoặc dưới tuyến tính trên bảng chữ cái lớn):** Trên văn bản ngẫu nhiên có bảng chữ cái lớn (như tiếng Anh), độ dài bước nhảy trung bình lớn hơn $1$ đáng kể, giúp BMH thường đạt tốc độ thực tế nhanh nhất trong 4 giải thuật.
-* **Độ phức tạp bộ nhớ phụ:** $\Theta(|\Sigma|)$ (cố định $256$ phần tử nguyên $\Rightarrow \Theta(1)$ theo $n$ và $m$).
+* **Trường hợp xấu nhất:** $O(nm)$ — Xảy ra khi $T = \text{"A"}^n$ và $P = \text{"B"}\text{"A"}^{m-1}$. Tại mỗi vị trí $i$, thuật toán khớp $m - 1$ ký tự từ phải sang trái rồi sai ở $P[0]$, nhưng `shift['A'] = 1` nên chỉ dịch được $1$ bước. Tổng số phép so sánh là $m(n - m + 1) = \Theta(nm)$.
+* **Trường hợp trung bình:** $\Theta(n)$ — Trên văn bản ngẫu nhiên có bảng chữ cái lớn (như tiếng Anh), độ dài bước nhảy trung bình lớn hơn $1$ đáng kể, giúp BMH thường đạt tốc độ thực tế nhanh nhất trong 4 giải thuật (đạt hiệu năng dưới tuyến tính).
+* **Độ phức tạp bộ nhớ phụ:** $\Theta(|\Sigma|)$ — Cố định $256$ phần tử nguyên $\Rightarrow \Theta(1)$ theo $n$ và $m$.
