@@ -1,15 +1,9 @@
-// LeetCode 1044: Longest Duplicate Substring
-// Giai thuat: Rabin-Karp (Double Rolling Hash) + Binary Search - O(n log n)
-#include <cstdint>
-#include <string>
-#include <unordered_set>
-
 class Solution {
 private:
-    int findDuplicateOfLength(int len, const std::string& s) {
-        const int n = static_cast<int>(s.length());
-        constexpr long long BASE1 = 31, MOD1 = 1000000007LL;
-        constexpr long long BASE2 = 37, MOD2 = 1000000009LL;
+    int findDuplicateOfLength(int len, const string& s) {
+        int n = s.length();
+        const long long BASE1 = 31, MOD1 = 1000000007LL;
+        const long long BASE2 = 37, MOD2 = 1000000009LL;
 
         long long h1 = 0, h2 = 0, p1 = 1, p2 = 1;
         for (int i = 0; i < len; ++i) {
@@ -22,7 +16,7 @@ private:
             }
         }
 
-        std::unordered_set<uint64_t> seen;
+        unordered_set<uint64_t> seen;
         seen.reserve(n - len + 1);
         seen.insert((static_cast<uint64_t>(h1) << 32) | static_cast<uint64_t>(h2));
 
@@ -46,7 +40,7 @@ private:
     }
 
 public:
-    std::string longestDupSubstring(std::string s) {
+    string longestDupSubstring(string s) {
         int low = 1, high = static_cast<int>(s.length()) - 1;
         int start = -1, maxLen = 0;
 
@@ -61,7 +55,6 @@ public:
                 high = mid - 1;
             }
         }
-
         return (start == -1) ? "" : s.substr(start, maxLen);
     }
 };
