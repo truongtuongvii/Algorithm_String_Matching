@@ -54,4 +54,10 @@ inline pair<string, string> generate_best_case(int n, int m)
     return {T, P};
 }
 
+inline bool compareChar(char a, char b, long long &comp)
+{
+    comp++;        
+    return a == b; 
+}
+
 #endif

@@ -4,7 +4,7 @@
 
 using namespace std;
 
-RunResult rabin_karp_double_hash_perfect(const string &T, const string &P)
+RunResult rabin_karp_double(const string &T, const string &P)
 {
     long long ops = 0;
     int n = T.length();

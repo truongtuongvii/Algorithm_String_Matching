@@ -1,1 +1,10 @@
-// Tệp chứa bộ test nhỏ có đáp án đã biết sẵn
+3
+19 4 3
+ABABDABACDABABCABAB
+ABAB
+6 3 4
+AAAAAA
+AAA
+8 4 0
+ATCGATCG
+GGGG
