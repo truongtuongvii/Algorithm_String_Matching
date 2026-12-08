@@ -70,10 +70,10 @@ Quy ước mã hóa `'A' = 1`, `'B' = 2`, chọn cơ số $d = 10$, modulo $q = 
   * Với giả thiết hàm băm phân bố đều, xác suất xảy ra khớp giả tại một vị trí đối với băm đơn là $1/q$. Khi nâng cấp lên **Băm kép (Double Hashing)** với $q_1 = 10^9 + 7$ và $q_2 = 10^9 + 9$, xác suất xung đột giảm xuống còn:
     $$P(\text{collision}) \approx \frac{1}{q_1 \cdot q_2} \approx 10^{-18}$$
 * **Độ phức tạp thời gian:**
-  * **Tiền xử lý:** Tính $h_1, h_2$ và mã băm ban đầu mất $\Theta(m)$.
-  * **Kỳ vọng ($\Theta(n + m)$):** Gọi $v$ là số lần khớp thật. Tổng số phép toán kỳ vọng là:
+  * **Tiền xử lý:** $\Theta(m)$ — Tính $h_1, h_2$ và mã băm ban đầu cho $P$ cùng cửa sổ đầu tiên của $T$.
+  * **Kỳ vọng:** $\Theta(n + m)$ — Gọi $v$ là số lần khớp thật. Tổng số phép toán kỳ vọng là:
     $$T_{\text{expected}} = \Theta(m) + \Theta(n - m + 1) + O\!\left(m \cdot \left(v + \frac{n - m + 1}{q_1 \cdot q_2}\right)\right)$$
     Khi số lần khớp thật $v = O(1)$ và $q_1 \cdot q_2 \gg n \cdot m$, thời gian chạy đạt $\Theta(n + m)$.
-  * **Tốt nhất ($\Omega(n + m)$):** Khi không có vị trí khớp và không có xung đột băm, chỉ tốn chi phí tính băm cuộn qua toàn bộ văn bản.
-  * **Xấu nhất ($O(nm)$):** Xảy ra khi mọi cửa sổ đều khớp mã băm (ví dụ $T = \text{"A"}^n, P = \text{"A"}^m$ có $n - m + 1$ lần khớp thật, hoặc trường hợp dữ liệu cố tình gây xung đột băm liên tục khi chọn $q$ nhỏ), buộc phải kiểm tra $m$ ký tự ở mọi bước.
-* **Độ phức tạp bộ nhớ phụ:** $\Theta(1)$ (chỉ dùng các biến số nguyên 64-bit lưu mã băm và hệ số lũy thừa).
+  * **Tốt nhất:** $\Omega(n + m)$ — Khi không có vị trí khớp và không có xung đột băm, chỉ tốn chi phí tính băm cuộn qua toàn bộ văn bản.
+  * **Xấu nhất:** $O(nm)$ — Xảy ra khi mọi cửa sổ đều khớp mã băm (ví dụ $T = \text{"A"}^n, P = \text{"A"}^m$ có $n - m + 1$ lần khớp thật, hoặc trường hợp dữ liệu cố tình gây xung đột băm liên tục khi chọn $q$ nhỏ), buộc phải kiểm tra $m$ ký tự ở mọi bước.
+* **Độ phức tạp bộ nhớ phụ:** $\Theta(1)$ — Chỉ dùng các biến số nguyên 64-bit lưu mã băm và hệ số lũy thừa.
