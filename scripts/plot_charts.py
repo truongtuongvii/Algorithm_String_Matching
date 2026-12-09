@@ -5,9 +5,9 @@ import matplotlib.pyplot as plt
 
 os.makedirs("data/charts", exist_ok=True)
 
+plt.style.use('seaborn-v0_8-whitegrid')
 plt.rcParams['font.sans-serif'] = 'DejaVu Sans'
 plt.rcParams['axes.unicode_minus'] = False
-plt.style.use('seaborn-v0_8-whitegrid')
 
 M = 15
 
