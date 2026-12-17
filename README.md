@@ -31,7 +31,7 @@ Algorithm_String_Matching/
 │   └── inputs/                 # Thư mục chứa 40 file dữ liệu đầu vào (.txt)
 ├── data/                       # Kết quả đo đạc và biểu đồ phân tích
 │   ├── raw/                    # 5 file CSV lưu thời gian chạy & số phép so sánh
-│   └── charts/                 # 8 biểu đồ PNG so sánh hiệu năng
+│   └── charts/                 # 9 biểu đồ PNG so sánh hiệu năng
 ├── scripts/
 │   └── plot_charts.py          # Script Python vẽ biểu đồ tự động từ dữ liệu CSV
 ├── documents/                  # Báo cáo lý thuyết chi tiết cho từng nhóm thuật toán
@@ -80,6 +80,6 @@ python scripts/plot_charts.py
 Nhóm đã cài đặt và nộp **Accepted** các bài toán chuẩn theo yêu cầu đề tài:
 * **LeetCode 28** — *Find the Index of the First Occurrence in a String* (Naive / BMH / Rabin–Karp)
 * **LeetCode 214** — *Shortest Palindrome* (KMP — mảng tiền tố `LPS`)
-* **LetCode 187** — *Repeated DNA Sequences* (Rabin-Karp)
+* **LeetCode 187** — *Repeated DNA Sequences* (Rabin-Karp)
 * **LeetCode 1044** — *Longest Duplicate Substring* (Rabin–Karp Double Hashing + Tìm kiếm nhị phân)
 
