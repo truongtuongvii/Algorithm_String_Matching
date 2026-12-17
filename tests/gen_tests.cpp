@@ -31,7 +31,7 @@ void create_known_small_test()
 
     out << "3\n"; // Số lượng test case trong tệp
 
-    // Test 1: Văn bản thường (Đáp án biết trước: 2)
+    // Test 1: Văn bản thường (Đáp án biết trước: 3)
     out << "19 4 3\n";
     out << "ABABDABACDABABCABAB\n";
     out << "ABAB\n";
